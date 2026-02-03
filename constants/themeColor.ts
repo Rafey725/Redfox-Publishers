@@ -1,0 +1,1 @@
+export const redColor = '#a01c13'

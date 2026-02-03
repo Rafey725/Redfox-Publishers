@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Add this class to the scrollable element */
+.scrollbar-minimal {
+  overflow: auto;
+  scrollbar-width: thin;
+  /* Firefox */
+  scrollbar-color: #8f8f8f transparent;
+  /* thumb | track */
+}
+
+/* WebKit (Chrome/Edge/Safari) */
+.scrollbar-minimal::-webkit-scrollbar {
+  width: 6px;
+  /* small thumb */
+  height: 6px;
+}
+
+.scrollbar-minimal::-webkit-scrollbar-track {
+  background: transparent;
+  /* track hidden */
+}
+
+.scrollbar-minimal::-webkit-scrollbar-thumb {
+  background: #B8001F;
+  /* same color */
+  border-radius: 999px;
+  border: 2px solid transparent;
+  /* makes thumb look smaller */
+  background-clip: padding-box;
+}
+
+.scrollbar-minimal::-webkit-scrollbar-button {
+  display: none;
+  /* hides arrows */
+}
+
+.scrollbar-minimal::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.page-loaded .landing-content-text {
+  animation-name: landing-content-text-animation;
+  animation-delay: 150ms;
+}
+
+.page-loaded .landing-content-form {
+  animation-name: landing-content-form-animation;
+  animation-delay: 150ms;
+}
+
+.landing-content-text,
+.landing-content-form {
+  opacity: 0;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
